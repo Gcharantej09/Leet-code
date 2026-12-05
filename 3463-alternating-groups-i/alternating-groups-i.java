@@ -7,10 +7,11 @@ class Solution {
             }
             
         }
-        if(nums[nums.length-1]!=nums[0]&&nums[0]!=nums[1]){
+        int n=nums.length;
+        if(nums[n-1]!=nums[0]&&nums[0]!=nums[1]){
                 c++;
             }
-            if(nums[nums.length-2]!=nums[nums.length-1]&&nums[nums.length-1]!=nums[0]){
+            if(nums[n-2]!=nums[n-1]&&nums[n-1]!=nums[0]){
                 c++;
             }
         return c;
