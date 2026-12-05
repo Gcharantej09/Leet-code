@@ -1,21 +1,17 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Character>s1=new Stack<>();
-        for(char c:s.toCharArray()){
-            if(s1.isEmpty()){
-                s1.push(c);
-            }
-            else if(Math.abs(s1.peek()-c)==1 || Math.abs(s1.peek()-c)==25){
-                s1.pop();
-            }
-            else{
-                s1.push(c);
-            }
+        StringBuilder sb=new StringBuilder();
+      for(char c:s.toCharArray()){
+        if(sb.length()==0){
+          sb.append(c);
         }
-        StringBuilder s2=new StringBuilder();
-        while(!s1.isEmpty()){
-            s2.append(s1.pop());
+        else if(Math.abs(sb.charAt(sb.length()-1)-c)==1||Math.abs(sb.charAt(sb.length()-1)-c)==25){
+          sb.deleteCharAt(sb.length()-1);
         }
-        return s2.reverse().toString();
+        else{
+          sb.append(c);
+        }
+      }
+      return sb.toString();
     }
 }
