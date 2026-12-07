@@ -1,40 +1,62 @@
+
 class Solution {
     public String reverseByType(String s) {
-        StringBuilder s1=new StringBuilder();
-        StringBuilder s2=new StringBuilder();
-        for( int i=0;i<s.length();i++){
-            if(s.charAt(i)>96&&s.charAt(i)<123){
-                s1.append(s.charAt(i));
-            }
-            else{
-                s2.append(s.charAt(i));
-            }
-        }
-        s1.reverse();
-        
-        
-            s2.reverse();
-            
-        
-        StringBuilder ans=new StringBuilder();
-        int j=0;
-        
-        int k=0;
-             for(int i=0;i<s.length();i++){
-            if( !Character.isLetter(s.charAt(i))){
-                ans.append(s2.charAt(j));
-                j++;
-                
-            }
-            else{
 
-                    ans.append(s1.charAt(k));
-                
-                k++;
-                
-               
+        char[] arr = s.toCharArray();
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+
+            // Left la letter nasel tar pudhe ja
+            if (!Character.isLetter(arr[left])) {
+                left++;
+            }
+
+            // Right la letter nasel tar mage ye
+            else if (!Character.isLetter(arr[right])) {
+                right--;
+            }
+
+            // Donhi letters astil tar swap kar
+            else {
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+
+                left++;
+                right--;
             }
         }
-        return ans.toString();
+
+        // Special characters reverse karanyasathi
+        left = 0;
+        right = arr.length - 1;
+
+        while (left < right) {
+
+            // Left la special character nasel tar pudhe ja
+            if (Character.isLetter(arr[left])) {
+                left++;
+            }
+
+            // Right la special character nasel tar mage ye
+            else if (Character.isLetter(arr[right])) {
+                right--;
+            }
+
+            // Donhi special characters astil tar swap kar
+            else {
+                char temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+
+                left++;
+                right--;
+            }
+        }
+
+        return new String(arr);
     }
 }
