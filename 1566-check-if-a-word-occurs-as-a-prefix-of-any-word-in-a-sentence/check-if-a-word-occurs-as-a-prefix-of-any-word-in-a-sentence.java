@@ -3,7 +3,7 @@ class Solution {
         String []s=sentence.split(" ");
         for( int i=0;i<s.length;i++){
           
-            if(s[i].equals(searchWord) || (s[i].startsWith(searchWord))){
+            if(s[i]==searchWord || (s[i].startsWith(searchWord))){
                 return i+1;
             }
         }
