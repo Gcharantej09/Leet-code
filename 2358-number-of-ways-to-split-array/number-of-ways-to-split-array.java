@@ -13,10 +13,10 @@ class Solution {
         for(int i=0;i<nums.length-1;i++){
             leftsum+=nums[i];
             ans=sum-leftsum;
-            if(leftsum>=ans){
+            if(ans<=leftsum){
                 c++;
             }
         }
-        return c;
+        return c--;
     }
 }
