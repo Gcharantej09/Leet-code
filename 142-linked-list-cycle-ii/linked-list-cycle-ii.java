@@ -19,13 +19,13 @@ public class Solution {
             fast=fast.next.next;
            
            if(slow==fast){
-               
-                while(p!=slow){
-                 p=p.next;
+               slow=head;
+                while(slow!=fast){
+                fast=fast.next;
                 slow=slow.next;
                     
                 }
-                return p;
+                return slow;
             }
         }
         return null;
